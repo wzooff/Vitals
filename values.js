@@ -190,6 +190,11 @@ export const Values = GObject.registerClass({
                 value = value / 1000000;
                 ending = 'W';
                 break;
+            case 'power':
+                format = (use_higher_precision)?'%.2f %s':'%.1f %s';
+                value = value / 1000000;
+                ending = 'W';
+                break;
             case 'watt-gpu':
                 format = (use_higher_precision)?'%.2f %s':'%.1f %s';
                 ending = 'W';
@@ -244,7 +249,7 @@ export const Values = GObject.registerClass({
         this._history[type][key] = [legible, value];
 
         // process average, min and max values
-        if (type == 'temperature' || type == 'voltage' || type == 'fan') {
+        if (type == 'temperature' || type == 'voltage' || type == 'fan' || type == 'power') {
             let vals = Object.values(this._history[type]).map(x => parseFloat(x[1]));
 
             // show value in group even if there is one value present

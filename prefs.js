@@ -43,7 +43,7 @@ const Settings = new GObject.Class({
         let widget;
 
         // process sensor toggles
-        let sensors = [ 'show-temperature', 'show-voltage', 'show-fan',
+        let sensors = [ 'show-temperature', 'show-voltage', 'show-fan', 'show-power',
                         'show-memory', 'show-processor', 'show-system',
                         'show-network', 'show-storage', 'use-higher-precision',
                         'alphabetize', 'hide-zeros', 'include-public-ip',

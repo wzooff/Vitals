@@ -33,6 +33,7 @@ var VitalsMenuButton = GObject.registerClass({
             'temperature' : { 'icon': 'temperature-symbolic.svg' },
                 'voltage' : { 'icon': 'voltage-symbolic.svg' },
                     'fan' : { 'icon': 'fan-symbolic.svg' },
+                  'power' : { 'icon': 'voltage-symbolic.svg' },
                  'memory' : { 'icon': 'memory-symbolic.svg' },
               'processor' : { 'icon': 'cpu-symbolic.svg' },
                  'system' : { 'icon': 'system-symbolic.svg' },
