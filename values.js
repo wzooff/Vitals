@@ -252,10 +252,21 @@ export const Values = GObject.registerClass({
         if (type == 'temperature' || type == 'voltage' || type == 'fan' || type == 'power') {
             let vals = Object.values(this._history[type]).map(x => parseFloat(x[1]));
 
-            // show value in group even if there is one value present
+            // calculate sum and average for all types (needed for breakdown display)
             let sum = vals.reduce((a, b) => a + b);
             let avg = this._legible(sum / vals.length, format);
-            output.push([type, avg, type + '-group', '']);
+
+            // show value in group even if there is one value present
+            let groupValue;
+            if (type == 'power') {
+                // Use Maximum for Power group header
+                let max = Math.max(...vals);
+                groupValue = this._legible(max, format);
+            } else {
+                // Use Average for Temperature, Voltage, Fan group header
+                groupValue = avg;
+            }
+            output.push([type, groupValue, type + '-group', '']);
 
             // If only one value is present, don't display avg, min and max
             if (vals.length > 1) {
